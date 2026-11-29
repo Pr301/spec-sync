@@ -108,7 +108,7 @@ function Gear:Apply(target)
     end
     C_EquipmentSet.UseEquipmentSet(entry.id)
     -- Items that are neither worn nor in your bags (usually in the bank) can't be
-    -- equipped now; SpecSwap retries when the bank is opened.
+    -- equipped now; SpecSync retries when the bank is opened.
     if entry.numLost > 0 and not SS.bankOpen then
         SS.Print(("%d item(s) from '%s' are not in your bags. They will be equipped next time you open your bank."):format(entry.numLost, entry.name))
     end

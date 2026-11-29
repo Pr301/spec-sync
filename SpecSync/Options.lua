@@ -144,16 +144,16 @@ end
 
 function SS:InitOptions()
     panel = CreateFrame("Frame")
-    panel.name = "SpecSwap"
+    panel.name = "SpecSync"
 
     local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalHuge")
     title:SetPoint("TOPLEFT", 16, -16)
-    title:SetText("SpecSwap")
+    title:SetText("SpecSync")
 
     desc = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     desc:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
     desc:SetJustifyH("LEFT")
-    desc:SetText("Choose what to load for your Primary and Secondary spec. When you swap spec, SpecSwap switches your Edit Mode layout, Cooldown Manager layout and equipment set. Mappings are saved per character. Changes made in combat wait until combat ends.")
+    desc:SetText("Choose what to load for your Primary and Secondary spec. When you swap spec, SpecSync switches your Edit Mode layout, Cooldown Manager layout and equipment set. Mappings are saved per character. Changes made in combat wait until combat ends.")
 
     announce = MakeCheckbox(panel, "Print a message when profiles are applied",
         function() return SpecSwapDB.announce end, function(v) SpecSwapDB.announce = v end)
@@ -167,7 +167,7 @@ function SS:InitOptions()
     panel:SetScript("OnSizeChanged", function() if #rows > 0 then LayoutPanel() end end)
 
     if Settings and Settings.RegisterCanvasLayoutCategory then
-        category = Settings.RegisterCanvasLayoutCategory(panel, "SpecSwap")
+        category = Settings.RegisterCanvasLayoutCategory(panel, "SpecSync")
         Settings.RegisterAddOnCategory(category)
     elseif InterfaceOptions_AddCategory then
         InterfaceOptions_AddCategory(panel)

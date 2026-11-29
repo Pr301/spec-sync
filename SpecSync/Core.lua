@@ -1,9 +1,9 @@
 local addonName, SS = ...
-_G.SpecSwap = SS
+_G.SpecSync = SS
 
 SS.Adapters = {} -- filled in Adapters.lua: layout, cdm, gear
 
-local PREFIX = "|cff33ff99SpecSwap|r: "
+local PREFIX = "|cff33ff99SpecSync|r: "
 function SS.Print(msg) print(PREFIX .. tostring(msg)) end
 function SS.Debug(msg)
     if SpecSwapDB and SpecSwapDB.debug then SS.Print("|cff888888" .. tostring(msg) .. "|r") end
@@ -43,6 +43,7 @@ end
 ---------------------------------------------------------------------------
 -- Saved data
 ---------------------------------------------------------------------------
+-- Saved-variable names keep the original SpecSwap prefix so existing data loads.
 -- SpecSwapCharDB.mappings[specKey] = {
 --     layout = { name = "..." },
 --     cdm    = { id = <any>, name = "..." },
@@ -252,9 +253,9 @@ TryRegister("PLAYER_INTERACTION_MANAGER_FRAME_HIDE")
 ---------------------------------------------------------------------------
 -- Slash commands
 ---------------------------------------------------------------------------
-SLASH_SPECSWAP1 = "/specswap"
-SLASH_SPECSWAP2 = "/sswap"
-SlashCmdList.SPECSWAP = function(msg)
+SLASH_SPECSYNC1 = "/specsync"
+SLASH_SPECSYNC2 = "/specswap" -- old name, kept so existing macros still work
+SlashCmdList.SPECSYNC = function(msg)
     msg = strtrim((msg or ""):lower())
     if msg == "apply" then
         SS:Apply("manual")
@@ -279,10 +280,10 @@ SlashCmdList.SPECSWAP = function(msg)
         SS.Adapters.cdm:Dump()
     else
         if SS.OpenOptions then SS:OpenOptions() end
-        SS.Print("/specswap apply | save | status | debug | dumpcdm")
+        SS.Print("/specsync apply | save | status | debug | dumpcdm")
     end
 end
 
-function SpecSwap_OnCompartmentClick()
+function SpecSync_OnCompartmentClick()
     if SS.OpenOptions then SS:OpenOptions() end
 end
