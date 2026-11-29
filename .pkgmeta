@@ -1,0 +1,4 @@
+package-as: SpecSync
+
+ignore:
+  - README.md

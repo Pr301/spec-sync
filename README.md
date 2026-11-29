@@ -13,7 +13,7 @@ A World of Warcraft addon for **WoW Forever**. Assign an Edit Mode layout, a Coo
 
 ## Install
 
-Copy the `SpecSync` folder into:
+Download the latest zip from [Releases](https://github.com/Pr301/spec-sync/releases) and extract it into:
 
 ```
 World of Warcraft/_forever_/Interface/AddOns/
@@ -40,6 +40,23 @@ Open the settings with `/specsync`, or find SpecSync in **Options → AddOns** o
 
 - Cooldown Manager layouts belong to a spec. Blizzard only lets you activate a layout made for the spec you're in, so layouts for another spec are marked *(other spec)*.
 - If you also assign equipment sets to specs in Blizzard's own equipment manager, use one or the other for gear so they don't fight.
+
+## Releasing
+
+Releases are built by GitHub Actions with the [BigWigs packager](https://github.com/BigWigsMods/packager). To publish a new version, tag it and push the tag:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+The workflow builds `SpecSync-v0.2.0.zip`, fills in the version in `SpecSync.toc`, and publishes a GitHub release with a changelog from the commits.
+
+To also upload to CurseForge:
+
+1. Add `## X-Curse-Project-ID: <project id>` to `SpecSync.toc`.
+2. Create an API token at authors.curseforge.com → API tokens.
+3. Add it to this repo as an Actions secret named `CF_API_TOKEN` (Settings → Secrets and variables → Actions).
 
 ## License
 

@@ -2,7 +2,7 @@
 ## Title: SpecSync
 ## Notes: Map each spec to an Edit Mode layout, Cooldown Manager layout and equipment set, applied automatically when you change spec.
 ## Author: Billy Lapatas
-## Version: 0.1.1
+## Version: @project-version@
 ## SavedVariablesPerCharacter: SpecSwapCharDB
 ## SavedVariables: SpecSwapDB
 ## IconTexture: Interface\Icons\Ability_Rogue_Disguise
