@@ -38,3 +38,7 @@ Open the settings with `/specswap`, or find SpecSwap in **Options → AddOns** o
 
 - Cooldown Manager layouts belong to a spec. Blizzard only lets you activate a layout made for the spec you're in, so layouts for another spec are marked *(other spec)*.
 - If you also assign equipment sets to specs in Blizzard's own equipment manager, use one or the other for gear so they don't fight.
+
+## License
+
+[MIT](LICENSE)
