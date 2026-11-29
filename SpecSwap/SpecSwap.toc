@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: SpecSwap
 ## Notes: Map each spec to an Edit Mode layout, Cooldown Manager layout and equipment set, applied automatically when you change spec.
-## Author: pulsar
+## Author: Billy Lapatas
 ## Version: 0.1.0
 ## SavedVariablesPerCharacter: SpecSwapCharDB
 ## SavedVariables: SpecSwapDB
