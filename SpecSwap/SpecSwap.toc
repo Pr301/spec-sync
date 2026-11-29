@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: SpecSwap
+## Notes: Map each spec to an Edit Mode layout, Cooldown Manager layout and equipment set, applied automatically when you change spec.
+## Author: pulsar
+## Version: 0.1.0
+## SavedVariablesPerCharacter: SpecSwapCharDB
+## SavedVariables: SpecSwapDB
+## IconTexture: Interface\Icons\Ability_Rogue_Disguise
+## AddonCompartmentFunc: SpecSwap_OnCompartmentClick
+
+Core.lua
+Adapters.lua
+Options.lua
