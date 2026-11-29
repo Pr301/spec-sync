@@ -7,6 +7,7 @@
 ## SavedVariables: SpecSwapDB
 ## IconTexture: Interface\Icons\Ability_Rogue_Disguise
 ## AddonCompartmentFunc: SpecSync_OnCompartmentClick
+## X-Curse-Project-ID: 1839040
 
 Core.lua
 Adapters.lua
