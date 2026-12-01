@@ -51,7 +51,7 @@ local function SetupDropdown(dropdown, specKey, kind)
 end
 
 local MARGIN, COLUMN_GAP, COLUMN_HEIGHT = 16, 14, 242
-local desc, announce, onLogin, badges, badgeHeader, badgeNone
+local desc, announce, onLogin, fromBank, badges, badgeHeader, badgeNone
 local setChecks = {}
 local SET_COLUMNS, SET_ROW_HEIGHT = 3, 26
 
@@ -59,7 +59,7 @@ local function CreateColumn(index, spec)
     local col = CreateFrame("Frame", nil, panel, "BackdropTemplate")
     col:SetHeight(COLUMN_HEIGHT)
     if index == 1 then
-        col:SetPoint("TOPLEFT", announce, "BOTTOMLEFT", 4, -16)
+        col:SetPoint("TOPLEFT", fromBank, "BOTTOMLEFT", 4, -16)
     else
         col:SetPoint("TOPLEFT", rows[index - 1], "TOPRIGHT", COLUMN_GAP, 0)
     end
@@ -232,6 +232,17 @@ function SS:InitOptions()
     onLogin = MakeCheckbox(panel, "Also apply on login",
         function() return SpecSwapDB.applyOnLogin end, function(v) SpecSwapDB.applyOnLogin = v end)
     onLogin:SetPoint("TOPLEFT", announce, "TOPLEFT", 340, 0)
+
+    fromBank = MakeCheckbox(panel, "Equip set items from the bank when you open it",
+        function() return SpecSwapDB.equipFromBank end, function(v) SpecSwapDB.equipFromBank = v end)
+    fromBank:SetPoint("TOPLEFT", announce, "BOTTOMLEFT", 0, 0)
+    fromBank:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText("Equip set items from the bank")
+        GameTooltip:AddLine("If some pieces of your spec's equipment set were in the bank when you swapped spec, equip them the next time you open the bank.", 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    fromBank:SetScript("OnLeave", GameTooltip_Hide)
 
 
     panel:SetScript("OnShow", BuildRows)

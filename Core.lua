@@ -54,6 +54,7 @@ local function InitDB()
     if SpecSwapDB.announce == nil then SpecSwapDB.announce = true end
     if SpecSwapDB.applyOnLogin == nil then SpecSwapDB.applyOnLogin = false end
     if SpecSwapDB.showBadges == nil then SpecSwapDB.showBadges = true end
+    if SpecSwapDB.equipFromBank == nil then SpecSwapDB.equipFromBank = true end
     SpecSwapCharDB = SpecSwapCharDB or {}
     SpecSwapCharDB.mappings = SpecSwapCharDB.mappings or {}
 end
@@ -157,7 +158,7 @@ end
 -- At the bank: if the current spec's equipment set isn't fully worn (usually
 -- because some pieces were in the bank during the swap), try it again.
 function SS:CheckGearAtBank()
-    if InCombatLockdown() then return end
+    if not SpecSwapDB.equipFromBank or InCombatLockdown() then return end
     local key, label = self:GetCurrentSpec()
     local mapping = SpecSwapCharDB.mappings[key]
     local target = mapping and mapping.gear
