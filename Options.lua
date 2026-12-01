@@ -51,7 +51,9 @@ local function SetupDropdown(dropdown, specKey, kind)
 end
 
 local MARGIN, COLUMN_GAP, COLUMN_HEIGHT = 16, 14, 242
-local desc, announce, onLogin
+local desc, announce, onLogin, badges, badgeHeader, badgeNone
+local setChecks = {}
+local SET_COLUMNS, SET_ROW_HEIGHT = 3, 26
 
 local function CreateColumn(index, spec)
     local col = CreateFrame("Frame", nil, panel, "BackdropTemplate")
@@ -111,6 +113,62 @@ local function CreateColumn(index, spec)
     return col
 end
 
+-- "Gear badges" section under the spec columns: a master switch plus one
+-- checkbox per equipment set.
+local function CreateBadgeSection()
+    badgeHeader = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    badgeHeader:SetPoint("TOPLEFT", rows[1], "BOTTOMLEFT", 0, -18)
+    badgeHeader:SetText("Gear badges")
+
+    badges = MakeCheckbox(panel, "Show equipment set icons on gear you're wearing and in your bags and bank",
+        function() return SpecSwapDB.showBadges end,
+        function(v)
+            SpecSwapDB.showBadges = v
+            SS:RefreshBadges()
+            SS:RefreshOptions()
+        end)
+    badges:SetPoint("TOPLEFT", badgeHeader, "BOTTOMLEFT", -4, -6)
+    badges:SetChecked(SpecSwapDB.showBadges)
+
+    badgeNone = panel:CreateFontString(nil, "ARTWORK", "GameFontDisable")
+    badgeNone:SetPoint("TOPLEFT", badges, "BOTTOMLEFT", 8, -6)
+    badgeNone:SetText("You don't have any equipment sets yet.")
+end
+
+local function CreateSetCheck()
+    local cb = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
+    cb.text = cb.text or cb.Text
+    cb.icon = cb:CreateTexture(nil, "ARTWORK")
+    cb.icon:SetSize(18, 18)
+    cb.icon:SetPoint("LEFT", cb, "RIGHT", 2, 0)
+    cb.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    cb.text:ClearAllPoints()
+    cb.text:SetPoint("LEFT", cb.icon, "RIGHT", 6, 0)
+    cb.text:SetJustifyH("LEFT")
+    cb.text:SetWordWrap(false)
+    cb:SetScript("OnClick", function(self) SS:SetBadgeSetShown(self.setName, self:GetChecked()) end)
+    return cb
+end
+
+local function BuildSetList()
+    local sets = SS.Adapters.gear:List()
+    local enabled = SpecSwapDB.showBadges
+    for i, e in ipairs(sets) do
+        local cb = setChecks[i] or CreateSetCheck()
+        setChecks[i] = cb
+        cb.setName = e.name
+        cb.icon:SetTexture(e.icon or 134400)
+        cb.icon:SetDesaturated(not enabled)
+        cb.text:SetText(e.name)
+        cb:SetChecked(SS:IsBadgeSetShown(e.name))
+        cb:SetEnabled(enabled)
+        cb.text:SetFontObject(enabled and "GameFontHighlight" or "GameFontDisable")
+        cb:Show()
+    end
+    for i = #sets + 1, #setChecks do setChecks[i]:Hide() end
+    badgeNone:SetShown(#sets == 0)
+end
+
 -- Size everything from the panel's real width so nothing spills outside the
 -- settings window, whatever its size.
 local function LayoutPanel()
@@ -122,6 +180,15 @@ local function LayoutPanel()
     onLogin:ClearAllPoints()
     onLogin:SetPoint("TOPLEFT", announce, "TOPLEFT", colWidth + COLUMN_GAP, 0)
     for _, col in ipairs(rows) do col:SetWidth(colWidth) end
+    if badges then
+        local setWidth = math.floor((inner - 8) / SET_COLUMNS)
+        for i, cb in ipairs(setChecks) do
+            local c, r = (i - 1) % SET_COLUMNS, math.floor((i - 1) / SET_COLUMNS)
+            cb:ClearAllPoints()
+            cb:SetPoint("TOPLEFT", badges, "BOTTOMLEFT", 8 + c * setWidth, -2 - r * SET_ROW_HEIGHT)
+            cb.text:SetWidth(setWidth - 52)
+        end
+    end
 end
 
 local function BuildRows()
@@ -139,6 +206,9 @@ local function BuildRows()
         end
         for _, dd in pairs(col.dropdowns) do dd:GenerateMenu() end
     end
+    if not badges then CreateBadgeSection() end
+    badges:SetChecked(SpecSwapDB.showBadges)
+    BuildSetList()
     LayoutPanel()
 end
 
@@ -162,6 +232,7 @@ function SS:InitOptions()
     onLogin = MakeCheckbox(panel, "Also apply on login",
         function() return SpecSwapDB.applyOnLogin end, function(v) SpecSwapDB.applyOnLogin = v end)
     onLogin:SetPoint("TOPLEFT", announce, "TOPLEFT", 340, 0)
+
 
     panel:SetScript("OnShow", BuildRows)
     panel:SetScript("OnSizeChanged", function() if #rows > 0 then LayoutPanel() end end)

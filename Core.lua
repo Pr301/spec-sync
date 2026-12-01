@@ -53,6 +53,7 @@ local function InitDB()
     SpecSwapDB = SpecSwapDB or {}
     if SpecSwapDB.announce == nil then SpecSwapDB.announce = true end
     if SpecSwapDB.applyOnLogin == nil then SpecSwapDB.applyOnLogin = false end
+    if SpecSwapDB.showBadges == nil then SpecSwapDB.showBadges = true end
     SpecSwapCharDB = SpecSwapCharDB or {}
     SpecSwapCharDB.mappings = SpecSwapCharDB.mappings or {}
 end
@@ -68,6 +69,7 @@ end
 
 function SS:SetMapping(specKey, kind, value)
     self:GetMapping(specKey)[kind] = value
+    if kind == "gear" and self.RefreshBadges then self:RefreshBadges() end
 end
 
 ---------------------------------------------------------------------------
@@ -278,9 +280,11 @@ SlashCmdList.SPECSYNC = function(msg)
         end
     elseif msg == "dumpcdm" then
         SS.Adapters.cdm:Dump()
+    elseif msg == "badges" then
+        if SS.Badges then SS.Badges:Dump() end
     else
         if SS.OpenOptions then SS:OpenOptions() end
-        SS.Print("/specsync apply | save | status | debug | dumpcdm")
+        SS.Print("/specsync apply | save | status | debug | dumpcdm | badges")
     end
 end
 

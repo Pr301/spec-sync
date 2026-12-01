@@ -11,4 +11,5 @@
 
 Core.lua
 Adapters.lua
+Badges.lua
 Options.lua

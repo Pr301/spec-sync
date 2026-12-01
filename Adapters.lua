@@ -115,6 +115,12 @@ function Gear:Apply(target)
     return "changed"
 end
 
+-- The set a saved target points at, or nil.
+function Gear:Resolve(target)
+    if not target or not self:IsAvailable() then return end
+    return findTarget(self:List(), target)
+end
+
 -- True when the target set is fully worn (or doesn't exist / no target).
 function Gear:IsTargetEquipped(target)
     local entry = findTarget(self:List(), target)

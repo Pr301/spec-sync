@@ -7,6 +7,7 @@ A World of Warcraft addon for **WoW Forever**. Assign an Edit Mode layout, a Coo
 - **Edit Mode layout** per spec.
 - **Cooldown Manager layout** per spec, including Blizzard's Starter layout, or **Disabled** to turn the Cooldown Manager off. Choosing a layout turns the Cooldown Manager back on if it was off.
 - **Equipment set** per spec. If some pieces are in your bank during the swap, SpecSync equips them the next time you open the bank.
+- **Gear badges**: gear you're wearing or carrying in your bags and bank shows a small icon for each equipment set it belongs to. Choose which sets show in settings. The border is blue for the Primary set, orange for Secondary and grey for other sets. Works in the character window, Blizzard's bags and Bagnon.
 - Anything that can't change during combat is applied once combat ends.
 - **Use current** fills a spec with whatever is active right now.
 - Settings are saved per character.
